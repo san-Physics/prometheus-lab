@@ -1,10 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070b09">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prometheus Lab">
 <title>Prometheus Lab | Experimental Physics</title>
 
 <style>
@@ -396,8 +400,6 @@ footer {
     </p>
   </section>
 
-  <!-- HOW TO USE -->
-
   <section class="how-to">
     <h2>How to Use Prometheus Lab</h2>
 
@@ -415,8 +417,6 @@ footer {
     </p>
   </section>
 
-  <!-- DEVICE WARNING -->
-
   <div class="notice">
     ⚠️ <strong>Device Compatibility Notice:</strong>
     Prometheus Lab uses your device's built-in sensors. Sensor availability
@@ -432,8 +432,6 @@ footer {
     sound-level measurements.
   </div>
 
-  <!-- EXPERIMENT BUTTONS -->
-
   <div class="lab-grid">
     <button class="lab-tab active" data-lab="acceleration">
       Acceleration
@@ -447,8 +445,6 @@ footer {
       Sound Level
     </button>
   </div>
-
-  <!-- ACCELERATION LAB -->
 
   <section class="lab active" id="acceleration">
 
@@ -506,8 +502,6 @@ footer {
 
   </section>
 
-  <!-- LIGHT INTENSITY LAB -->
-
   <section class="lab" id="light">
 
     <h2>02. Light Intensity Laboratory</h2>
@@ -551,8 +545,6 @@ footer {
 
   </section>
 
-  <!-- SOUND LEVEL LAB -->
-
   <section class="lab" id="sound">
 
     <h2>03. Sound Level Laboratory</h2>
@@ -595,8 +587,6 @@ footer {
     </p>
 
   </section>
-
-  <!-- OBSERVATION TABLE -->
 
   <section class="lab" style="display:block;margin-top:25px">
 
@@ -1226,6 +1216,17 @@ window.addEventListener("resize", () => {
     "Sound level · dBFS"
   );
 });
+
+
+/* PROGRESSIVE WEB APP — SERVICE WORKER */
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("Prometheus Lab app support is ready."))
+      .catch(error => console.error("App support could not be registered:", error));
+  });
+}
 
 </script>
 
