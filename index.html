@@ -1,67 +1,1206 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prometheus | Physics Labs</title>
+<meta name="theme-color" content="#070b09">
+<title>Prometheus Lab | Physics Laboratory</title>
+
 <style>
-* { margin:0; padding:0; box-sizing:border-box; }
-body { font-family:Arial,sans-serif; background:#101426; color:#fff; }
-header { padding:24px; text-align:center; background:#171e32; border-bottom:2px solid #c5a44d; }
-header h1 { color:#d8bd70; letter-spacing:3px; }
-header p { margin-top:8px; color:#b8c1d1; }
-nav { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; padding:18px; }
-nav button { background:#1c293c; color:#e4d29a; border:1px solid #b99b50; padding:13px 22px; border-radius:8px; cursor:pointer; font-size:15px; transition:.3s; }
-nav button:hover { background:#b99b50; color:#101426; }
-main { padding:15px; }
-iframe { width:100%; height:80vh; min-height:550px; border:1px solid #b99b50; border-radius:12px; background:#fff; }
-footer { text-align:center; padding:18px; color:#9ba6b9; font-size:13px; }
-.notice { max-width:850px; margin:0 auto 12px; color:#cbd3e1; text-align:center; line-height:1.5; }
+:root {
+  --bg: #070b09;
+  --panel: #101914;
+  --panel2: #151f19;
+  --emerald: #00c878;
+  --emerald-dark: #008f58;
+  --gold: #d8b45a;
+  --text: #edf5ef;
+  --muted: #9ba99f;
+  --border: rgba(0,200,120,.2);
+  --danger: #ff7777;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  padding: 35px 6% 25px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, #101914, #070b09);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+}
+
+.brand h1 {
+  font-size: clamp(23px, 4vw, 36px);
+  letter-spacing: 3px;
+  color: var(--emerald);
+}
+
+.tagline {
+  color: var(--gold);
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  margin-top: 3px;
+}
+
+.header-label {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+
+main {
+  width: min(1150px, 90%);
+  margin: 30px auto 60px;
+}
+
+.intro {
+  margin-bottom: 25px;
+}
+
+.intro h2 {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.intro p {
+  color: var(--muted);
+  max-width: 750px;
+}
+
+.notice {
+  background: rgba(216,180,90,.08);
+  border: 1px solid rgba(216,180,90,.35);
+  border-left: 4px solid var(--gold);
+  padding: 16px;
+  border-radius: 9px;
+  margin: 22px 0;
+  font-size: 13px;
+  color: #e8dfc7;
+}
+
+.notice strong {
+  color: var(--gold);
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.lab-tab {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 12px;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 15px;
+  transition: .2s;
+}
+
+.lab-tab:hover,
+.lab-tab.active {
+  border-color: var(--emerald);
+  background: #11251b;
+  color: var(--emerald);
+}
+
+.lab {
+  display: none;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 25px;
+  margin-top: 15px;
+}
+
+.lab.active {
+  display: block;
+}
+
+.lab h2 {
+  color: var(--emerald);
+  margin-bottom: 5px;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.status {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: #202b24;
+  color: var(--gold);
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.readings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.reading {
+  background: var(--panel2);
+  padding: 18px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+}
+
+.reading span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.reading strong {
+  font-size: 23px;
+  color: var(--gold);
+  overflow-wrap: anywhere;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 11px 17px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: .2s;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: var(--emerald);
+  color: #06130c;
+}
+
+.primary:hover:not(:disabled) {
+  background: #39e69a;
+}
+
+.secondary {
+  background: #25352b;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.gold-button {
+  background: var(--gold);
+  color: #171207;
+}
+
+.danger {
+  background: #512323;
+  color: #fff;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 220px;
+  background: #09110c;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  margin: 15px 0;
+}
+
+.section-title {
+  color: var(--gold);
+  font-size: 16px;
+  margin: 25px 0 10px;
+}
+
+input {
+  background: #09110c;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 11px;
+  border-radius: 7px;
+  width: 100%;
+  max-width: 250px;
+  margin: 5px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+th, td {
+  padding: 11px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  color: var(--emerald);
+  background: #142019;
+}
+
+td {
+  color: var(--muted);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.empty {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 15px 0;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media(max-width:700px) {
+  header {
+    padding: 25px 5%;
+  }
+
+  main {
+    width: 92%;
+  }
+
+  .lab-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lab {
+    padding: 17px;
+  }
+
+  .brand h1 {
+    letter-spacing: 1.5px;
+  }
+
+  canvas {
+    height: 190px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-  <h1>PROMETHEUS</h1>
-  <p>Smartphone-Based Experimental Physics Laboratory</p>
+  <div class="brand">
+
+    <svg class="logo" viewBox="0 0 100 100"
+         xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="flame" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#00e68a"/>
+          <stop offset="100%" stop-color="#d8b45a"/>
+        </linearGradient>
+      </defs>
+
+      <path d="M51 5 C58 23 79 30 76 57
+               C74 79 61 94 43 94
+               C23 94 12 78 17 57
+               C20 42 34 32 34 17
+               C45 27 47 37 45 45
+               C58 35 55 20 51 5Z"
+            fill="url(#flame)"/>
+
+      <path d="M48 49 C58 60 64 68 56 81
+               C49 91 34 84 35 73
+               C36 64 45 57 48 49Z"
+            fill="#070b09"/>
+    </svg>
+
+    <div>
+      <h1>PROMETHEUS LAB</h1>
+      <p class="tagline">Ignite Curiosity. Explore the Universe.</p>
+      <p class="header-label">PHYSICS × TECHNOLOGY</p>
+    </div>
+
+  </div>
 </header>
 
-<nav aria-label="Physics laboratory modules">
-  <button type="button" onclick="openLab('acceleration')">Acceleration Lab</button>
-  <button type="button" onclick="openLab('light')">Light Intensity Lab</button>
-  <button type="button" onclick="openLab('sound')">Sound Level Lab</button>
-</nav>
-
 <main>
-  <p class="notice">Choose a laboratory above. The modules open inside this page when their deployment links are active.</p>
-  <iframe id="labFrame"
-    src="about:blank"
-    title="Prometheus Physics Simulation Lab"
-    loading="lazy"
-    allow="accelerometer; gyroscope">
-  </iframe>
+
+  <section class="intro">
+    <h2>Experimental Physics Laboratory</h2>
+    <p>
+      Explore physics through real-time measurements using the sensors
+      available on your smartphone. Observe, record and analyse
+      physical quantities through interactive experiments.
+    </p>
+  </section>
+
+  <div class="notice">
+    ⚠️ <strong>Device Compatibility Notice:</strong>
+    Prometheus Lab uses your device's built-in sensors. Sensor availability
+    and accuracy depend on your phone, browser and operating system.
+    Some features may not work on all devices. Microphone access requires
+    permission, and the website must run over HTTPS.
+
+    <br><br>
+
+    <strong>Measurement Note:</strong>
+    Sound readings are displayed in dBFS (relative digital levels), not
+    calibrated dB SPL. They should not be treated as professional
+    sound-level measurements.
+  </div>
+
+  <div class="lab-grid">
+    <button class="lab-tab active" data-lab="acceleration">
+      Acceleration
+    </button>
+
+    <button class="lab-tab" data-lab="light">
+      Light Intensity
+    </button>
+
+    <button class="lab-tab" data-lab="sound">
+      Sound Level
+    </button>
+  </div>
+
+  <!-- ACCELERATION LAB -->
+
+  <section class="lab active" id="acceleration">
+
+    <h2>01. Acceleration Laboratory</h2>
+
+    <p class="description">
+      Measure the motion of your smartphone using its motion sensor.
+      Observe acceleration along three axes.
+    </p>
+
+    <div class="status" id="accStatus">Waiting to start</div>
+
+    <div class="readings">
+      <div class="reading">
+        <span>X-axis</span>
+        <strong id="ax">0.00</strong>
+        <small>m/s²</small>
+      </div>
+
+      <div class="reading">
+        <span>Y-axis</span>
+        <strong id="ay">0.00</strong>
+        <small>m/s²</small>
+      </div>
+
+      <div class="reading">
+        <span>Z-axis</span>
+        <strong id="az">0.00</strong>
+        <small>m/s²</small>
+      </div>
+
+      <div class="reading">
+        <span>Magnitude</span>
+        <strong id="amag">0.00</strong>
+        <small>m/s²</small>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="primary" id="startAcc">Start Sensor</button>
+      <button class="secondary" id="stopAcc">Stop Sensor</button>
+      <button class="gold-button" id="recordAcc">Record Reading</button>
+      <button class="danger" id="resetAcc">Reset</button>
+    </div>
+
+    <h3 class="section-title">Live Acceleration Graph</h3>
+    <canvas id="accGraph"></canvas>
+
+    <p class="description">
+      Note: If the browser provides accelerationIncludingGravity instead
+      of linear acceleration, the readings include gravitational
+      acceleration. The magnitude may therefore be close to 9.81 m/s²
+      when the phone is stationary.
+    </p>
+
+  </section>
+
+  <!-- LIGHT INTENSITY LAB -->
+
+  <section class="lab" id="light">
+
+    <h2>02. Light Intensity Laboratory</h2>
+
+    <p class="description">
+      Measure the ambient light intensity around your smartphone
+      using its light sensor, where supported.
+    </p>
+
+    <div class="status" id="lightStatus">Waiting to start</div>
+
+    <div class="readings">
+      <div class="reading">
+        <span>Illuminance</span>
+        <strong id="lux">--</strong>
+        <small>lux</small>
+      </div>
+
+      <div class="reading">
+        <span>Measurements</span>
+        <strong id="lightCount">0</strong>
+        <small>readings</small>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="primary" id="startLight">Start Sensor</button>
+      <button class="secondary" id="stopLight">Stop Sensor</button>
+      <button class="gold-button" id="recordLight">Record Reading</button>
+      <button class="danger" id="resetLight">Reset</button>
+    </div>
+
+    <h3 class="section-title">Live Light Intensity Graph</h3>
+    <canvas id="lightGraph"></canvas>
+
+    <p class="description">
+      Place your phone in different lighting conditions and observe
+      how the measured illuminance changes. The sensor may not be
+      available in every browser or device.
+    </p>
+
+  </section>
+
+  <!-- SOUND LEVEL LAB -->
+
+  <section class="lab" id="sound">
+
+    <h2>03. Sound Level Laboratory</h2>
+
+    <p class="description">
+      Use your smartphone microphone to observe changes in sound
+      intensity through relative digital audio levels.
+    </p>
+
+    <div class="status" id="soundStatus">Waiting to start</div>
+
+    <div class="readings">
+      <div class="reading">
+        <span>Sound Level</span>
+        <strong id="dbfs">--</strong>
+        <small>dBFS</small>
+      </div>
+
+      <div class="reading">
+        <span>Amplitude</span>
+        <strong id="amplitude">--</strong>
+        <small>relative</small>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="primary" id="startSound">Start Microphone</button>
+      <button class="secondary" id="stopSound">Stop Microphone</button>
+      <button class="gold-button" id="recordSound">Record Reading</button>
+      <button class="danger" id="resetSound">Reset</button>
+    </div>
+
+    <h3 class="section-title">Live Sound Level Graph</h3>
+    <canvas id="soundGraph"></canvas>
+
+    <p class="description">
+      Microphone measurements depend on the device and its microphone
+      settings. These readings are relative digital levels, not
+      calibrated sound-pressure measurements.
+    </p>
+
+  </section>
+
+  <!-- OBSERVATION TABLE -->
+
+  <section class="lab active" style="display:block;margin-top:25px">
+
+    <h2>Observation Records</h2>
+
+    <p class="description">
+      Recorded measurements from your experiments appear here.
+    </p>
+
+    <div class="controls">
+      <button class="gold-button" id="exportCSV">Export CSV</button>
+      <button class="danger" id="clearRecords">Clear All Records</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Experiment</th>
+            <th>Time</th>
+            <th>Measurement</th>
+            <th>Unit</th>
+          </tr>
+        </thead>
+
+        <tbody id="records">
+          <tr>
+            <td colspan="5" class="empty">
+              No observations recorded yet.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+
 </main>
 
-<footer>PROMETHEUS | Explore Physics Through Experiments</footer>
+<footer>
+  PROMETHEUS LAB · Experimental Physics Laboratory
+  <br>
+  Ignite Curiosity. Explore the Universe.
+</footer>
 
 <script>
-/*
-  Replace each placeholder below with the published URL of that lab.
-  The previous Ship.page deployments have expired, so their URLs may no longer work.
-*/
-const labs = {
-  acceleration: "PASTE_ACCELERATION_LAB_URL_HERE",
-  light: "PASTE_LIGHT_INTENSITY_LAB_URL_HERE",
-  sound: "PASTE_SOUND_LEVEL_LAB_URL_HERE"
+/* =================================
+   COMMON FUNCTIONS
+================================= */
+
+const observations = [];
+
+const graphData = {
+  acceleration: [],
+  light: [],
+  sound: []
 };
 
-function openLab(name) {
-  const url = labs[name];
-  if (!url || url.includes("PASTE_")) {
-    alert("This lab has not been deployed yet. Add its published URL in the labs section of this file.");
+function setStatus(id, message) {
+  document.getElementById(id).textContent = message;
+}
+
+function addObservation(experiment, measurement, unit) {
+  observations.push({
+    experiment,
+    time: new Date().toLocaleString(),
+    measurement,
+    unit
+  });
+
+  renderRecords();
+}
+
+function renderRecords() {
+  const tbody = document.getElementById("records");
+
+  if (!observations.length) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="5" class="empty">
+          No observations recorded yet.
+        </td>
+      </tr>`;
     return;
   }
-  document.getElementById("labFrame").src = url;
+
+  tbody.innerHTML = observations.map((item, index) => `
+    <tr>
+      <td>${index + 1}</td>
+      <td>${item.experiment}</td>
+      <td>${item.time}</td>
+      <td>${item.measurement}</td>
+      <td>${item.unit}</td>
+    </tr>
+  `).join("");
 }
+
+function clearGraph(key, canvasId) {
+  graphData[key] = [];
+  drawGraph(canvasId, [], "");
+}
+
+function drawGraph(canvasId, values, label) {
+  const canvas = document.getElementById(canvasId);
+  const ctx = canvas.getContext("2d");
+
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+
+  canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+  canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const width = rect.width;
+  const height = rect.height;
+
+  ctx.clearRect(0, 0, width, height);
+
+  ctx.strokeStyle = "rgba(0,200,120,.12)";
+  ctx.lineWidth = 1;
+
+  for (let i = 1; i < 5; i++) {
+    const y = (height / 5) * i;
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(width, y);
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = "#9ba99f";
+  ctx.font = "11px Arial";
+  ctx.fillText(label, 10, 17);
+
+  if (!values.length) return;
+
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const range = Math.max(max - min, 0.001);
+
+  ctx.strokeStyle = "#00c878";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+
+  values.forEach((value, index) => {
+    const x = values.length === 1
+      ? width / 2
+      : (index / (values.length - 1)) * (width - 12) + 6;
+
+    const y = height - 15 -
+      ((value - min) / range) * (height - 35);
+
+    if (index === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+
+  ctx.stroke();
+
+  ctx.fillStyle = "#d8b45a";
+  ctx.fillText("Min: " + min.toFixed(2), 10, height - 8);
+  ctx.fillText("Max: " + max.toFixed(2), width - 90, height - 8);
+}
+
+function pushGraph(key, canvasId, value, label) {
+  graphData[key].push(value);
+
+  if (graphData[key].length > 60) {
+    graphData[key].shift();
+  }
+
+  drawGraph(canvasId, graphData[key], label);
+}
+
+document.querySelectorAll(".lab-tab").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".lab-tab").forEach(tab =>
+      tab.classList.remove("active")
+    );
+
+    document.querySelectorAll(".lab").forEach(lab => {
+      if (lab.id) lab.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    document.getElementById(button.dataset.lab)
+      .classList.add("active");
+  });
+});
+
+
+/* =================================
+   01. ACCELERATION LAB
+================================= */
+
+let accelerationActive = false;
+let accelerationHandler = null;
+let lastAcceleration = null;
+
+function updateAcceleration(event) {
+  let data = event.acceleration;
+
+  let source = "Linear acceleration";
+
+  if (
+    !data ||
+    (data.x == null && data.y == null && data.z == null)
+  ) {
+    data = event.accelerationIncludingGravity;
+    source = "Including gravity";
+  }
+
+  if (!data) return;
+
+  const x = Number(data.x) || 0;
+  const y = Number(data.y) || 0;
+  const z = Number(data.z) || 0;
+
+  const magnitude = Math.sqrt(x*x + y*y + z*z);
+
+  lastAcceleration = { x, y, z, magnitude };
+
+  document.getElementById("ax").textContent = x.toFixed(2);
+  document.getElementById("ay").textContent = y.toFixed(2);
+  document.getElementById("az").textContent = z.toFixed(2);
+  document.getElementById("amag").textContent = magnitude.toFixed(2);
+
+  pushGraph(
+    "acceleration",
+    "accGraph",
+    magnitude,
+    source + " · m/s²"
+  );
+}
+
+async function startAcceleration() {
+  if (accelerationActive) return;
+
+  if (!("DeviceMotionEvent" in window)) {
+    setStatus("accStatus", "Motion sensor is not supported by this browser.");
+    return;
+  }
+
+  try {
+    if (typeof DeviceMotionEvent.requestPermission === "function") {
+      const permission = await DeviceMotionEvent.requestPermission();
+
+      if (permission !== "granted") {
+        setStatus("accStatus", "Motion permission was not granted.");
+        return;
+      }
+    }
+
+    accelerationHandler = updateAcceleration;
+
+    window.addEventListener("devicemotion", accelerationHandler);
+
+    accelerationActive = true;
+    setStatus("accStatus", "Sensor active");
+
+  } catch (error) {
+    setStatus("accStatus", "Unable to access motion sensor.");
+    console.error(error);
+  }
+}
+
+function stopAcceleration() {
+  if (accelerationHandler) {
+    window.removeEventListener("devicemotion", accelerationHandler);
+  }
+
+  accelerationHandler = null;
+  accelerationActive = false;
+
+  setStatus("accStatus", "Sensor stopped");
+}
+
+document.getElementById("startAcc").onclick = startAcceleration;
+document.getElementById("stopAcc").onclick = stopAcceleration;
+
+document.getElementById("recordAcc").onclick = () => {
+  if (!lastAcceleration) {
+    setStatus("accStatus", "Start the sensor before recording.");
+    return;
+  }
+
+  const a = lastAcceleration;
+
+  addObservation(
+    "Acceleration",
+    `X=${a.x.toFixed(2)}, Y=${a.y.toFixed(2)}, Z=${a.z.toFixed(2)}, Magnitude=${a.magnitude.toFixed(2)}`,
+    "m/s²"
+  );
+};
+
+document.getElementById("resetAcc").onclick = () => {
+  stopAcceleration();
+
+  ["ax", "ay", "az", "amag"].forEach(id => {
+    document.getElementById(id).textContent = "0.00";
+  });
+
+  lastAcceleration = null;
+  clearGraph("acceleration", "accGraph");
+
+  setStatus("accStatus", "Reset complete");
+};
+
+
+/* =================================
+   02. LIGHT INTENSITY LAB
+================================= */
+
+let lightSensor = null;
+let lightLastValue = null;
+let lightMeasurements = 0;
+
+function startLight() {
+  if (!("AmbientLightSensor" in window)) {
+    setStatus(
+      "lightStatus",
+      "Ambient light sensor is not supported on this device/browser."
+    );
+    return;
+  }
+
+  try {
+    lightSensor = new AmbientLightSensor({ frequency: 2 });
+
+    lightSensor.addEventListener("reading", () => {
+      const value = lightSensor.illuminance;
+
+      if (!Number.isFinite(value)) return;
+
+      lightLastValue = value;
+      lightMeasurements++;
+
+      document.getElementById("lux").textContent =
+        value.toFixed(2);
+
+      document.getElementById("lightCount").textContent =
+        lightMeasurements;
+
+      pushGraph(
+        "light",
+        "lightGraph",
+        value,
+        "Illuminance · lux"
+      );
+
+      setStatus("lightStatus", "Sensor active");
+    });
+
+    lightSensor.addEventListener("error", event => {
+      setStatus(
+        "lightStatus",
+        event.error?.message || "Light sensor error."
+      );
+    });
+
+    lightSensor.start();
+
+    setStatus("lightStatus", "Starting light sensor...");
+
+  } catch (error) {
+    setStatus(
+      "lightStatus",
+      "Unable to start light sensor: " + error.message
+    );
+  }
+}
+
+function stopLight() {
+  if (lightSensor) {
+    lightSensor.stop();
+    lightSensor = null;
+  }
+
+  setStatus("lightStatus", "Sensor stopped");
+}
+
+document.getElementById("startLight").onclick = startLight;
+document.getElementById("stopLight").onclick = stopLight;
+
+document.getElementById("recordLight").onclick = () => {
+  if (lightLastValue === null) {
+    setStatus("lightStatus", "Start the sensor before recording.");
+    return;
+  }
+
+  addObservation(
+    "Light Intensity",
+    lightLastValue.toFixed(2),
+    "lux"
+  );
+};
+
+document.getElementById("resetLight").onclick = () => {
+  stopLight();
+
+  lightLastValue = null;
+  lightMeasurements = 0;
+
+  document.getElementById("lux").textContent = "--";
+  document.getElementById("lightCount").textContent = "0";
+
+  clearGraph("light", "lightGraph");
+
+  setStatus("lightStatus", "Reset complete");
+};
+
+
+/* =================================
+   03. SOUND LEVEL LAB
+================================= */
+
+let audioContext = null;
+let microphoneStream = null;
+let analyser = null;
+let soundAnimation = null;
+let soundLastValue = null;
+let soundLastAmplitude = null;
+
+async function startSound() {
+  if (!navigator.mediaDevices ||
+      !navigator.mediaDevices.getUserMedia) {
+    setStatus("soundStatus", "Microphone access is not supported.");
+    return;
+  }
+
+  try {
+    microphoneStream =
+      await navigator.mediaDevices.getUserMedia({ audio: true });
+
+    audioContext = new (
+      window.AudioContext || window.webkitAudioContext
+    )();
+
+    const source =
+      audioContext.createMediaStreamSource(microphoneStream);
+
+    analyser = audioContext.createAnalyser();
+    analyser.fftSize = 2048;
+
+    source.connect(analyser);
+
+    const samples = new Float32Array(analyser.fftSize);
+
+    function updateSound() {
+      if (!analyser) return;
+
+      analyser.getFloatTimeDomainData(samples);
+
+      let sum = 0;
+
+      for (let i = 0; i < samples.length; i++) {
+        sum += samples[i] * samples[i];
+      }
+
+      const rms = Math.sqrt(sum / samples.length);
+
+      const dbfs = rms > 0
+        ? 20 * Math.log10(rms)
+        : -Infinity;
+
+      soundLastValue = Number.isFinite(dbfs)
+        ? dbfs
+        : -120;
+
+      soundLastAmplitude = rms;
+
+      document.getElementById("dbfs").textContent =
+        soundLastValue.toFixed(2);
+
+      document.getElementById("amplitude").textContent =
+        rms.toFixed(4);
+
+      pushGraph(
+        "sound",
+        "soundGraph",
+        soundLastValue,
+        "Relative sound level · dBFS"
+      );
+
+      soundAnimation = requestAnimationFrame(updateSound);
+    }
+
+    updateSound();
+
+    setStatus("soundStatus", "Microphone active");
+
+  } catch (error) {
+    setStatus(
+      "soundStatus",
+      "Microphone access failed: " + error.message
+    );
+
+    stopSound();
+  }
+}
+
+function stopSound() {
+  if (soundAnimation) {
+    cancelAnimationFrame(soundAnimation);
+    soundAnimation = null;
+  }
+
+  if (microphoneStream) {
+    microphoneStream.getTracks().forEach(track => track.stop());
+    microphoneStream = null;
+  }
+
+  if (audioContext) {
+    audioContext.close();
+    audioContext = null;
+  }
+
+  analyser = null;
+
+  setStatus("soundStatus", "Microphone stopped");
+}
+
+document.getElementById("startSound").onclick = startSound;
+document.getElementById("stopSound").onclick = stopSound;
+
+document.getElementById("recordSound").onclick = () => {
+  if (soundLastValue === null) {
+    setStatus("soundStatus", "Start the microphone before recording.");
+    return;
+  }
+
+  addObservation(
+    "Sound Level",
+    `Level=${soundLastValue.toFixed(2)}, Amplitude=${soundLastAmplitude.toFixed(4)}`,
+    "dBFS / relative"
+  );
+};
+
+document.getElementById("resetSound").onclick = () => {
+  stopSound();
+
+  soundLastValue = null;
+  soundLastAmplitude = null;
+
+  document.getElementById("dbfs").textContent = "--";
+  document.getElementById("amplitude").textContent = "--";
+
+  clearGraph("sound", "soundGraph");
+
+  setStatus("soundStatus", "Reset complete");
+};
+
+
+/* =================================
+   CSV EXPORT
+================================= */
+
+document.getElementById("exportCSV").onclick = () => {
+  if (!observations.length) {
+    alert("No observations available to export.");
+    return;
+  }
+
+  const rows = [
+    ["No.", "Experiment", "Time", "Measurement", "Unit"]
+  ];
+
+  observations.forEach((item, index) => {
+    rows.push([
+      index + 1,
+      item.experiment,
+      item.time,
+      item.measurement,
+      item.unit
+    ]);
+  });
+
+  const csv = rows.map(row =>
+    row.map(value =>
+      `"${String(value).replace(/"/g, '""')}"`
+    ).join(",")
+  ).join("\n");
+
+  const blob = new Blob([csv], {
+    type: "text/csv;charset=utf-8;"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "Prometheus_Lab_Observations.csv";
+  link.click();
+
+  URL.revokeObjectURL(url);
+};
+
+
+/* =================================
+   RESET OBSERVATIONS
+================================= */
+
+document.getElementById("clearRecords").onclick = () => {
+  if (!observations.length) return;
+
+  if (confirm("Clear all recorded observations?")) {
+    observations.length = 0;
+    renderRecords();
+  }
+};
+
+
+/* =================================
+   INITIAL GRAPH DISPLAY
+================================= */
+
+drawGraph("accGraph", [], "Acceleration · m/s²");
+drawGraph("lightGraph", [], "Illuminance · lux");
+drawGraph("soundGraph", [], "Sound level · dBFS");
+
+window.addEventListener("resize", () => {
+  drawGraph(
+    "accGraph",
+    graphData.acceleration,
+    "Acceleration · m/s²"
+  );
+
+  drawGraph(
+    "lightGraph",
+    graphData.light,
+    "Illuminance · lux"
+  );
+
+  drawGraph(
+    "soundGraph",
+    graphData.sound,
+    "Sound level · dBFS"
+  );
+});
+
 </script>
+
 </body>
 </html>
