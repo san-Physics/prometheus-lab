@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prometheus | Physics Labs</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:Arial,sans-serif; background:#101426; color:#fff; }
+header { padding:24px; text-align:center; background:#171e32; border-bottom:2px solid #c5a44d; }
+header h1 { color:#d8bd70; letter-spacing:3px; }
+header p { margin-top:8px; color:#b8c1d1; }
+nav { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; padding:18px; }
+nav button { background:#1c293c; color:#e4d29a; border:1px solid #b99b50; padding:13px 22px; border-radius:8px; cursor:pointer; font-size:15px; transition:.3s; }
+nav button:hover { background:#b99b50; color:#101426; }
+main { padding:15px; }
+iframe { width:100%; height:80vh; min-height:550px; border:1px solid #b99b50; border-radius:12px; background:#fff; }
+footer { text-align:center; padding:18px; color:#9ba6b9; font-size:13px; }
+.notice { max-width:850px; margin:0 auto 12px; color:#cbd3e1; text-align:center; line-height:1.5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PROMETHEUS</h1>
+  <p>Smartphone-Based Experimental Physics Laboratory</p>
+</header>
+
+<nav aria-label="Physics laboratory modules">
+  <button type="button" onclick="openLab('acceleration')">Acceleration Lab</button>
+  <button type="button" onclick="openLab('light')">Light Intensity Lab</button>
+  <button type="button" onclick="openLab('sound')">Sound Level Lab</button>
+</nav>
+
+<main>
+  <p class="notice">Choose a laboratory above. The modules open inside this page when their deployment links are active.</p>
+  <iframe id="labFrame"
+    src="about:blank"
+    title="Prometheus Physics Simulation Lab"
+    loading="lazy"
+    allow="accelerometer; gyroscope">
+  </iframe>
+</main>
+
+<footer>PROMETHEUS | Explore Physics Through Experiments</footer>
+
+<script>
+/*
+  Replace each placeholder below with the published URL of that lab.
+  The previous Ship.page deployments have expired, so their URLs may no longer work.
+*/
+const labs = {
+  acceleration: "PASTE_ACCELERATION_LAB_URL_HERE",
+  light: "PASTE_LIGHT_INTENSITY_LAB_URL_HERE",
+  sound: "PASTE_SOUND_LEVEL_LAB_URL_HERE"
+};
+
+function openLab(name) {
+  const url = labs[name];
+  if (!url || url.includes("PASTE_")) {
+    alert("This lab has not been deployed yet. Add its published URL in the labs section of this file.");
+    return;
+  }
+  document.getElementById("labFrame").src = url;
+}
+</script>
+</body>
+</html>
