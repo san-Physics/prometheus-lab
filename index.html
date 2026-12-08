@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070b09">
-<title>Prometheus Lab | Physics Laboratory</title>
+<title>Prometheus Lab | Experimental Physics</title>
 
 <style>
 :root {
@@ -13,12 +13,10 @@
   --panel: #101914;
   --panel2: #151f19;
   --emerald: #00c878;
-  --emerald-dark: #008f58;
   --gold: #d8b45a;
   --text: #edf5ef;
   --muted: #9ba99f;
   --border: rgba(0,200,120,.2);
-  --danger: #ff7777;
 }
 
 * {
@@ -88,7 +86,35 @@ main {
 
 .intro p {
   color: var(--muted);
-  max-width: 750px;
+  max-width: 800px;
+}
+
+.how-to {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 22px 0;
+}
+
+.how-to h2 {
+  color: var(--emerald);
+  margin-bottom: 12px;
+}
+
+.how-to ol {
+  padding-left: 22px;
+  color: var(--text);
+}
+
+.how-to li {
+  margin: 7px 0;
+}
+
+.tip {
+  color: var(--gold);
+  font-size: 13px;
+  margin-top: 12px;
 }
 
 .notice {
@@ -254,17 +280,6 @@ canvas {
   margin: 25px 0 10px;
 }
 
-input {
-  background: #09110c;
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 11px;
-  border-radius: 7px;
-  width: 100%;
-  max-width: 250px;
-  margin: 5px 0;
-}
-
 table {
   width: 100%;
   border-collapse: collapse;
@@ -381,6 +396,27 @@ footer {
     </p>
   </section>
 
+  <!-- HOW TO USE -->
+
+  <section class="how-to">
+    <h2>How to Use Prometheus Lab</h2>
+
+    <ol>
+      <li>Choose an experiment.</li>
+      <li>Tap <strong>Start Sensor</strong> and allow permission if requested.</li>
+      <li>Observe the live readings and graph.</li>
+      <li>Tap <strong>Record Reading</strong> to save your observation.</li>
+      <li>Export your readings as a CSV file when finished.</li>
+    </ol>
+
+    <p class="tip">
+      Tip: Follow the instructions for each sensor and keep your phone
+      steady when taking measurements.
+    </p>
+  </section>
+
+  <!-- DEVICE WARNING -->
+
   <div class="notice">
     ⚠️ <strong>Device Compatibility Notice:</strong>
     Prometheus Lab uses your device's built-in sensors. Sensor availability
@@ -395,6 +431,8 @@ footer {
     calibrated dB SPL. They should not be treated as professional
     sound-level measurements.
   </div>
+
+  <!-- EXPERIMENT BUTTONS -->
 
   <div class="lab-grid">
     <button class="lab-tab active" data-lab="acceleration">
@@ -560,7 +598,7 @@ footer {
 
   <!-- OBSERVATION TABLE -->
 
-  <section class="lab active" style="display:block;margin-top:25px">
+  <section class="lab" style="display:block;margin-top:25px">
 
     <h2>Observation Records</h2>
 
@@ -606,9 +644,8 @@ footer {
 </footer>
 
 <script>
-/* =================================
-   COMMON FUNCTIONS
-================================= */
+
+/* COMMON FUNCTIONS */
 
 const observations = [];
 
@@ -733,6 +770,9 @@ function pushGraph(key, canvasId, value, label) {
   drawGraph(canvasId, graphData[key], label);
 }
 
+
+/* EXPERIMENT NAVIGATION */
+
 document.querySelectorAll(".lab-tab").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll(".lab-tab").forEach(tab =>
@@ -751,9 +791,7 @@ document.querySelectorAll(".lab-tab").forEach(button => {
 });
 
 
-/* =================================
-   01. ACCELERATION LAB
-================================= */
+/* 01. ACCELERATION LAB */
 
 let accelerationActive = false;
 let accelerationHandler = null;
@@ -761,7 +799,6 @@ let lastAcceleration = null;
 
 function updateAcceleration(event) {
   let data = event.acceleration;
-
   let source = "Linear acceleration";
 
   if (
@@ -799,7 +836,7 @@ async function startAcceleration() {
   if (accelerationActive) return;
 
   if (!("DeviceMotionEvent" in window)) {
-    setStatus("accStatus", "Motion sensor is not supported by this browser.");
+    setStatus("accStatus", "Motion sensor is not supported.");
     return;
   }
 
@@ -869,9 +906,7 @@ document.getElementById("resetAcc").onclick = () => {
 };
 
 
-/* =================================
-   02. LIGHT INTENSITY LAB
-================================= */
+/* 02. LIGHT INTENSITY LAB */
 
 let lightSensor = null;
 let lightLastValue = null;
@@ -972,9 +1007,7 @@ document.getElementById("resetLight").onclick = () => {
 };
 
 
-/* =================================
-   03. SOUND LEVEL LAB
-================================= */
+/* 03. SOUND LEVEL LAB */
 
 let audioContext = null;
 let microphoneStream = null;
@@ -1113,9 +1146,7 @@ document.getElementById("resetSound").onclick = () => {
 };
 
 
-/* =================================
-   CSV EXPORT
-================================= */
+/* CSV EXPORT */
 
 document.getElementById("exportCSV").onclick = () => {
   if (!observations.length) {
@@ -1158,9 +1189,7 @@ document.getElementById("exportCSV").onclick = () => {
 };
 
 
-/* =================================
-   RESET OBSERVATIONS
-================================= */
+/* CLEAR OBSERVATIONS */
 
 document.getElementById("clearRecords").onclick = () => {
   if (!observations.length) return;
@@ -1172,9 +1201,7 @@ document.getElementById("clearRecords").onclick = () => {
 };
 
 
-/* =================================
-   INITIAL GRAPH DISPLAY
-================================= */
+/* INITIAL GRAPHS */
 
 drawGraph("accGraph", [], "Acceleration · m/s²");
 drawGraph("lightGraph", [], "Illuminance · lux");
